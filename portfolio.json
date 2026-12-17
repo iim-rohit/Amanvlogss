@@ -1,0 +1,625 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-15",
+  "project": {
+    "name": "KYRON PRODUCTIONS",
+    "category": "Digital Marketing & Creative Agency",
+    "tagline": "We don't just market your brand. We make it unforgettable.",
+    "shortDescription": "Creative marketing agency building powerful visual identities, cinematic content and digital growth experiences.",
+    "location": "Bhilai, Chhattisgarh, India",
+    "primaryReference": "https://www.instagram.com/kyron.productions/",
+    "secondaryReferences": [
+      "https://www.threads.com/@kyron.productions",
+      "https://www.youtube.com/@kyronproductions"
+    ]
+  },
+  "research": {
+    "instagram": {
+      "handle": "@kyron.productions",
+      "profileUrl": "https://www.instagram.com/kyron.productions/",
+      "displayName": "kyron.productions",
+      "categoryLabel": "Creative Marketing agency",
+      "bio": "Creative Marketing agency | 🚀 Digital Marketing & Growth Agency | 📈 Ads | SEO | Content | Branding | 🎯 We grow brands, not just pages",
+      "followers": 243,
+      "following": 8,
+      "highlights": ["BTS", "Intro", "Product shoot"],
+      "logoAssetUrl": "https://scontent.cdninstagram.com/v/t51.82787-19/914267728_17898845508681748_4516008721999202052_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=108&ig_cache_key=GFCefjYUQG_455Y-AAQHVH0BFqw_bmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=o2BULURNTRcQ7kNvwFGTHDp&_nc_oc=Adp2jHqzgR6S_FHxD5_330yZNbN2vAMsajZIQr11IkzxdqSPcFEsEJ0zdpt2SHm075smHYUclCPqRaRtLDB-Y0v5&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=OeIhlc5geZWUClGPw4FgOg&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQU-8uqljk9RUg5M6dQ1wrVJsmdnL40WDUBSp5VFB84rDQ&oe=6B270D0F",
+      "verifiedOfferingsFromBio": ["Digital Marketing", "Ads", "SEO", "Content", "Branding"],
+      "verifiedOfferingsFrom captions": {
+        "videoEditing": "Video Graphers / Video Editors hired via caption on 2026-11-24",
+        "graphicDesign": "Graphic Designers hired via caption on 2026-11-24",
+        "contentCreation": "Content Creators hired via caption on 2026-11-24",
+        "cinematography": "Cinematographers hired via Threads post on 2026-11-20",
+        "socialMediaMarketing": "Hashtag #socialmediamarketing used in agency manifesto reel on 2026-10-19"
+      },
+      "observedVisualThemes": [
+        "Bold violet/purple text overlays on white or dark frames",
+        "Festive Diwali and Navratri content with sparklers, candles and garba energy",
+        "People-first team culture and behind-the-scenes reels",
+        "Product shoots and intro highlights",
+        "Poster-style graphic design with heavy condensed type",
+        "Fast-cut reels with original audio and candid moments"
+      ],
+      "contactNumberFoundInCaption": "+91 92036 26659",
+      "contactNumberSource": "https://www.instagram.com/kyron.productions/p/DgHgFmtjP81/"
+    },
+    "threads": {
+      "url": "https://www.threads.com/@kyron.productions",
+      "label": "Digital Marketing agency",
+      "observedPosts": [
+        {
+          "date": "2026-11-20",
+          "topic": "Hiring video editors, cinematographers, graphic designers, content creators and sales executives",
+          "url": "https://www.threads.com/@kyron.productions/post/Df9gcyEiNfv"
+        },
+        {
+          "date": "2026-10-08",
+          "topic": "RANG RAVE Navratri event promotion near Rungta College, Bhilai",
+          "url": "https://www.threads.com/@kyron.productions/post/DeOnoRME-ap"
+        }
+      ]
+    },
+    "youtube": {
+      "url": "https://www.youtube.com/@kyronproductions",
+      "status": "Linked from Instagram bio; channel page did not expose video metadata to public fetch"
+    },
+    "dataIntegrity": {
+      "inventedClientNames": false,
+      "inventedTestimonials": false,
+      "inventedCampaignResults": false,
+      "taggedPostsByOtherAccountsExcluded": [
+        "/rasshu04___/reel/Dg80QK0M5HW/",
+        "/poojaratelecombhilai/reel/De_8IYNI5KX/"
+      ],
+      "note": "Only content authored by kyron.productions is used as portfolio evidence. Tagged posts from other creators are excluded."
+    }
+  },
+  "brandIdentity": {
+    "colors": {
+      "extractionMethod": "Dominant-color sampling from official Instagram profile image, BTS highlight cover and reel thumbnails using 16-level RGB quantization.",
+      "primary": {
+        "name": "Kyron Violet",
+        "hex": "#8030F0",
+        "evidence": "95.8% dominant colour in the official BTS highlight cover"
+      },
+      "primaryDeep": {
+        "name": "Deep Violet",
+        "hex": "#5010C0",
+        "evidence": "Recurring dark violet in reel thumbnail palette"
+      },
+      "accent": {
+        "name": "Kyron Orchid",
+        "hex": "#C060F0",
+        "evidence": "Recurring light violet/magenta in post and reel graphics"
+      },
+      "accentHot": {
+        "name": "Electric Violet",
+        "hex": "#A010F0",
+        "evidence": "Profile-image wordmark accent"
+      },
+      "light": {
+        "name": "Lavender Mist",
+        "hex": "#F0E0F0",
+        "evidence": "Light lavender tones in profile and post backgrounds"
+      },
+      "white": {
+        "name": "Pure White",
+        "hex": "#FFFFFF",
+        "evidence": "Dominant background of profile image and poster-style posts"
+      },
+      "ink": {
+        "name": "Ink Violet",
+        "hex": "#120A1F",
+        "usage": "Body background, deep cinematic surfaces"
+      },
+      "surface": {
+        "name": "Surface Violet",
+        "hex": "#1B0F2E",
+        "usage": "Cards and elevated dark panels"
+      },
+      "guidance": "Use violet as the signature colour. Avoid unrelated palettes such as green/orange tech gradients unless present in future official brand assets."
+    },
+    "typography": {
+      "status": "Inferred from bold all-caps poster/reel text; exact font files were not publicly extractable.",
+      "display": {
+        "family": "Condensed heavy sans (Anton / Bebas Neue style)",
+        "fallbackStack": ["Anton", "Bebas Neue", "Impact", "Arial Narrow", "sans-serif"],
+        "usage": "All-caps hero headlines, section headings, poster-style labels"
+      },
+      "body": {
+        "family": "Clean geometric sans (Inter / DM Sans style)",
+        "fallbackStack": ["Inter", "DM Sans", "Segoe UI", "Roboto", "sans-serif"],
+        "usage": "Paragraphs, form labels, navigation, captions"
+      },
+      "treatment": ["Uppercase display type", "Tight line-height", "Wide tracking on eyebrow labels", "High contrast white on violet/ink"]
+    },
+    "visualLanguage": {
+      "keywords": [
+        "bold violet",
+        "electric magenta accents",
+        "festive energy",
+        "youthful",
+        "people-first",
+        "cinematic reels",
+        "poster typography",
+        "sparklers and lights",
+        "product shoots",
+        "behind the scenes"
+      ],
+      "directives": [
+        "Use the official Instagram profile image as the logo asset; do not redraw the mark.",
+        "Keep layouts clean and premium with generous negative space.",
+        "Let real media and bold typography carry the design.",
+        "Use subtle violet glows and line work, not heavy generic gradients.",
+        "Treat reels and BTS as proof of craft, not decorative filler."
+      ],
+      "avoid": [
+        "Generic blue-corporate agency templates",
+        "Invented client logos or testimonials",
+        "Unrelated colour palettes",
+        "Fake campaign metrics",
+        "Stock imagery presented as original work"
+      ]
+    }
+  },
+  "site": {
+    "seo": {
+      "title": "KYRON PRODUCTIONS — Creative Marketing & Digital Growth Agency",
+      "description": "Kyron Productions is a Bhilai-based creative marketing agency delivering digital marketing, branding, content, design and cinematic video production.",
+      "ogImageSource": "Official Instagram profile image or an approved brand asset",
+      "faviconSource": "Official Instagram profile image"
+    },
+    "navigation": [
+      { "label": "Home", "target": "#hero" },
+      { "label": "About", "target": "#about" },
+      { "label": "Services", "target": "#services" },
+      { "label": "Work", "target": "#work" },
+      { "label": "Instagram", "target": "#instagram" },
+      { "label": "Contact", "target": "#contact" }
+    ],
+    "sections": [
+      {
+        "id": "hero",
+        "type": "fullscreen-hero",
+        "eyebrow": "Creative Marketing Agency — Bhilai",
+        "heading": "WE CREATE. WE INNOVATE. WE MAKE BRANDS UNFORGETTABLE.",
+        "supportingText": "Creative storytelling meets digital innovation. We transform ideas into powerful brand experiences.",
+        "primaryCta": { "label": "Explore Our Work", "target": "#work" },
+        "secondaryCta": { "label": "Let's Collaborate", "target": "#contact" },
+        "visual": {
+          "composition": "Abstract violet 3D monogram/brand-inspired object with floating geometric shards and subtle particles",
+          "logo": "Official Instagram profile image",
+          "palette": ["#8030F0", "#5010C0", "#C060F0", "#F0E0F0"],
+          "mouseInteraction": "Parallax tilt and light shift",
+          "scrollIndicator": true
+        },
+        "animation": [
+          "Staggered line-by-line text reveal",
+          "Particle field with low density",
+          "Floating 3D objects with soft shadow",
+          "Cinematic camera ease on load",
+          "CTA micro-interactions"
+        ]
+      },
+      {
+        "id": "about",
+        "type": "editorial-split",
+        "heading": "WE ARE KYRON.",
+        "body": "We believe every brand has a story worth telling. Through creative thinking, strategic marketing, and innovative visual experiences, we help businesses connect with their audiences and grow digitally.",
+        "supportingNote": "Verified positioning from the agency's own words: “We're not just another digital marketing agency. We're a CREATIVE MARKETING AGENCY.”",
+        "visual": {
+          "layout": "Large image reveal from the agency's BTS / Intro / Product shoot highlights",
+          "illustration": "Animated 2D violet line art of a camera aperture, play button and growth arrow",
+          "floating3d": "Small glass-like violet shapes"
+        },
+        "animation": ["Scroll-triggered image mask", "Word-by-word typography reveal", "Scroll-linked 2D illustration draw", "Parallax depth layers"]
+      },
+      {
+        "id": "services",
+        "type": "interactive-card-grid",
+        "heading": "WHAT WE DO.",
+        "subheading": "Creative strategy, powerful content and digital growth — built around the brand.",
+        "cardBehaviour": "3D tilt on hover, animated icon, violet edge glow, smooth detail reveal",
+        "itemsRef": "services"
+      },
+      {
+        "id": "work",
+        "type": "filterable-gallery",
+        "heading": "OUR WORK SPEAKS.",
+        "subheading": "Real posts and reels from the official Kyron Productions Instagram account.",
+        "categories": ["All", "Branding", "Social Media Creatives", "Digital Campaigns", "Video Production", "Motion Graphics", "Creative Advertisements"],
+        "features": [
+          "Large image and video previews",
+          "Hover project details",
+          "Animated category filtering",
+          "Direct link to original Instagram post/reel",
+          "No invented client names or results"
+        ],
+        "itemsRef": "portfolio.projects"
+      },
+      {
+        "id": "three-d-showcase",
+        "type": "interactive-3d",
+        "heading": "BUILT IN DIMENSION.",
+        "subheading": "A interactive showcase of depth, light and motion inspired by the Kyron violet identity.",
+        "elements": [
+          "Realistic floating violet glass/orb objects",
+          "Rotating geometric brand-inspired sculpture",
+          "3D typography using KYRON in condensed heavy sans",
+          "Cinematic key light and rim light",
+          "Mouse-responsive camera movement"
+        ],
+        "technology": ["Three.js or React Three Fiber", "GSAP ScrollTrigger camera transitions"],
+        "performance": "Reduce geometry and disable shadows on mobile; cap DPR at 1.5; pause when off-screen."
+      },
+      {
+        "id": "why-us",
+        "type": "feature-grid",
+        "heading": "CREATIVITY THAT MAKES A DIFFERENCE.",
+        "features": [
+          {
+            "title": "Creative Thinking",
+            "description": "Ideas first. We build concepts that feel fresh, brave and unmistakably yours."
+          },
+          {
+            "title": "Strategic Execution",
+            "description": "Every visual and every campaign is guided by a clear marketing purpose."
+          },
+          {
+            "title": "Visual Excellence",
+            "description": "Cinematic editing, bold design and a consistent violet-led brand language."
+          },
+          {
+            "title": "Digital Innovation",
+            "description": "Modern formats, reels-first storytelling and experiences built for today's feeds."
+          }
+        ],
+        "animation": ["Scroll-triggered stagger reveal", "Subtle 3D hover lift", "Animated number/line drawing"]
+      },
+      {
+        "id": "process",
+        "type": "horizontal-timeline",
+        "heading": "HOW WE WORK.",
+        "steps": [
+          { "number": "01", "title": "Discover", "description": "Understand the brand, audience, and business goals." },
+          { "number": "02", "title": "Strategize", "description": "Develop creative concepts and marketing strategies." },
+          { "number": "03", "title": "Create", "description": "Produce designs, videos, campaigns, and visual content." },
+          { "number": "04", "title": "Deliver", "description": "Launch and deliver the final creative experience." }
+        ],
+        "animation": ["Connected SVG line drawing on scroll", "Horizontal pinned scroll on desktop", "Vertical stacked timeline on mobile"]
+      },
+      {
+        "id": "instagram",
+        "type": "social-showcase",
+        "heading": "FOLLOW OUR CREATIVE JOURNEY.",
+        "handle": "@kyron.productions",
+        "profileCtaUrl": "https://www.instagram.com/kyron.productions/",
+        "layout": "Responsive masonry of real posts and reel covers with hover overlays",
+        "itemsRef": "instagramShowcase.items"
+      },
+      {
+        "id": "contact",
+        "type": "split-contact",
+        "heading": "HAVE A PROJECT IN MIND?",
+        "supportingText": "Let's turn your next big idea into something extraordinary.",
+        "background": "Deep ink violet with subtle animated violet particles and line grid",
+        "itemsRef": "contact"
+      },
+      {
+        "id": "footer",
+        "type": "footer",
+        "itemsRef": "footer"
+      }
+    ]
+  },
+  "services": [
+    {
+      "id": "digital-marketing",
+      "name": "Digital Marketing",
+      "status": "verified",
+      "evidence": ["Instagram bio: Digital Marketing & Growth Agency", "Threads profile: Digital Marketing agency"],
+      "items": ["Digital brand promotion", "Marketing campaigns", "Online brand growth", "SEO", "Ads"],
+      "iconAnimation": "Animated growth arrow and signal rings"
+    },
+    {
+      "id": "social-media-marketing",
+      "name": "Social Media Marketing",
+      "status": "verified",
+      "evidence": ["Instagram category: Creative Marketing agency", "Hashtag #socialmediamarketing in manifesto reel"],
+      "items": ["Instagram marketing", "Social media management", "Content strategy", "Audience engagement", "Reels-first content"],
+      "iconAnimation": "Animated feed frame with pulsing heart and play icon"
+    },
+    {
+      "id": "graphic-design-branding",
+      "name": "Graphic Design & Branding",
+      "status": "verified",
+      "evidence": ["Instagram bio: Branding", "Graphic Designers hired via official caption", "Poster-style carousel creatives on profile"],
+      "items": ["Brand identity", "Logo design", "Marketing creatives", "Promotional graphics", "Poster design"],
+      "iconAnimation": "Pen nib drawing a violet brand mark"
+    },
+    {
+      "id": "video-production-editing",
+      "name": "Video Production & Editing",
+      "status": "verified",
+      "evidence": ["Video Graphers and Video Editors hired via official caption", "Cinematographers hired via Threads", "Multiple reels on official Instagram"],
+      "items": ["Promotional videos", "Reels production", "Cinematic video editing", "Creative storytelling", "Product shoots", "Behind-the-scenes films"],
+      "iconAnimation": "Film strip sliding with play-head glow"
+    },
+    {
+      "id": "creative-advertising",
+      "name": "Creative Advertising",
+      "status": "verified",
+      "evidence": ["Agency manifesto reel: Creative Ideas. Powerful Content. Strategic Marketing.", "RANG RAVE event promotion shared on official Threads"],
+      "items": ["Campaign concepts", "Product advertisements", "Brand storytelling", "Event promotion creatives"],
+      "iconAnimation": "Megaphone with expanding violet sound waves"
+    },
+    {
+      "id": "motion-graphics",
+      "name": "2D & 3D Motion Graphics",
+      "status": "proposed_requires_confirmation",
+      "evidence": [],
+      "items": ["2D motion graphics", "3D visualisation", "Animated advertisements", "Motion design"],
+      "iconAnimation": "Rotating cube morphing into a play button",
+      "note": "Included because the brief requests this capability; it was not explicitly listed on the public Instagram/Threads profiles. Confirm before publishing."
+    }
+  ],
+  "portfolio": {
+    "policy": {
+      "useOnlyVerifiedContent": true,
+      "mediaStrategy": "Store permanent permalinks only. Instagram CDN image URLs are signed and expire; fetch thumbnail/video media at build time via the Instagram Basic Display API, oEmbed, or an approved content pipeline.",
+      "namingRule": "Use descriptive internal labels based on real captions or visible content. Never attribute work to an unnamed or invented client.",
+      "excluded": [
+        "Tagged posts authored by other accounts",
+        "Generic stock imagery",
+        "Claims about views, conversions, revenue or client results"
+      ]
+    },
+    "categories": ["Branding", "Social Media Creatives", "Digital Campaigns", "Video Production", "Motion Graphics", "Creative Advertisements"],
+    "projects": [
+      {
+        "id": "creative-marketing-manifesto",
+        "title": "CREATIVE MARKETING AGENCY",
+        "type": "reel",
+        "date": "2026-10-19",
+        "permalink": "https://www.instagram.com/kyron.productions/reel/DerrBkSMdYF/",
+        "category": ["Creative Advertisements", "Branding"],
+        "captionExcerpt": "We're not just another digital marketing agency. We're a CREATIVE MARKETING AGENCY. At KYRON, we don't believe in just promoting brands — we believe in creating experiences, telling stories, and making brands stand out.",
+        "mediaNote": "Poster-style frame with bold text; original audio.",
+        "displayLabel": "Agency manifesto reel"
+      },
+      {
+        "id": "diwali-celebration-part-3",
+        "title": "DIWALI MADNESS — PART 3",
+        "type": "reel",
+        "date": "2026-11-21",
+        "permalink": "https://www.instagram.com/kyron.productions/reel/Df_89ffM04t/",
+        "category": ["Video Production", "Social Media Creatives"],
+        "captionExcerpt": "The Diwali madness continues! Part 3 of the celebrations, and the memories just keep getting better.",
+        "mediaNote": "Team celebration, office Diwali, games and behind-the-scenes energy.",
+        "displayLabel": "Festive team reel"
+      },
+      {
+        "id": "happy-diwali-2026",
+        "title": "HAPPY DIWALI 2026",
+        "type": "post",
+        "date": "2026-11-07",
+        "permalink": "https://www.instagram.com/kyron.productions/p/Dfc-lenMDLQ/",
+        "category": ["Social Media Creatives", "Creative Advertisements"],
+        "captionExcerpt": "A little light, a little love, and a whole lot of happiness! May this Diwali bring new beginnings, brighter ideas, and endless reasons to shine.",
+        "mediaNote": "Sparkler, candle and poster-style festive creative with violet accents.",
+        "displayLabel": "Festival greeting creative"
+      },
+      {
+        "id": "creative-team-hiring",
+        "title": "WE'RE HIRING — CREATIVE TEAM",
+        "type": "carousel",
+        "date": "2026-11-24",
+        "permalink": "https://www.instagram.com/kyron.productions/p/DgHgFmtjP81/",
+        "category": ["Digital Campaigns", "Branding"],
+        "captionExcerpt": "Big ideas, creative minds, and a team that's always ready to make things happen! Kyron Productions is growing… 🎬 Video Graphers | 🎞️ Video Editors | 🎨 Graphic Designers | 📱 Content Creators | ✨ Interns",
+        "mediaNote": "Typography-led recruitment carousel; violet palette.",
+        "displayLabel": "Recruitment campaign"
+      },
+      {
+        "id": "rang-rave-event-promo",
+        "title": "RANG RAVE — NAVRATRI EVENT",
+        "type": "social-post",
+        "date": "2026-10-08",
+        "permalink": "https://www.threads.com/@kyron.productions/post/DeOnoRME-ap",
+        "category": ["Digital Campaigns", "Creative Advertisements"],
+        "captionExcerpt": "Bhilai ka BIGGEST Garba vibe is coming near Rungta College… Introducing RANG RAVE. Insane DJ lineup, free mocktails, full-on Garba vibes, crazy afterparty.",
+        "mediaNote": "Event promotion shared on the official Kyron Productions Threads account. Do not label as a client project.",
+        "displayLabel": "Local event promotion"
+      },
+      {
+        "id": "team-product-shoot-bts",
+        "title": "PRODUCT SHOOT / BTS",
+        "type": "highlight",
+        "date": "2026",
+        "permalink": "https://www.instagram.com/kyron.productions/",
+        "category": ["Video Production", "Branding"],
+        "captionExcerpt": "Highlights: BTS, Intro, Product shoot.",
+        "mediaNote": "Use highlight covers with permission via profile/embed; do not present as a named client campaign.",
+        "displayLabel": "Behind-the-scenes highlight"
+      },
+      {
+        "id": "street-reel-oct-2026",
+        "title": "UNTITLED REEL — OCT 2026",
+        "type": "reel",
+        "date": "2026-10-14",
+        "permalink": "https://www.instagram.com/kyron.productions/reel/Defeew3yLGa/",
+        "category": ["Video Production", "Social Media Creatives"],
+        "captionExcerpt": "No caption text captured in public fetch; alt text indicates people, street and text.",
+        "mediaNote": "Only publish after reviewing the original reel and confirming its intended label.",
+        "displayLabel": "Untitled reel — needs review"
+      },
+      {
+        "id": "poster-reel-nov-2026",
+        "title": "UNTITLED REEL — NOV 2026",
+        "type": "reel",
+        "date": "2026-11-19",
+        "permalink": "https://www.instagram.com/kyron.productions/reel/Df9KbjPMCz8/",
+        "category": ["Social Media Creatives", "Video Production"],
+        "captionExcerpt": "No caption text captured in public fetch; alt text indicates people, poster and text.",
+        "mediaNote": "Only publish after reviewing the original reel and confirming its intended label.",
+        "displayLabel": "Untitled reel — needs review"
+      },
+      {
+        "id": "festive-portrait-reel-nov-2026",
+        "title": "FESTIVE PORTRAIT REEL",
+        "type": "reel",
+        "date": "2026-11-19",
+        "permalink": "https://www.instagram.com/kyron.productions/reel/Df6zQU-yQE2/",
+        "category": ["Social Media Creatives", "Video Production"],
+        "captionExcerpt": "No caption text captured in public fetch; alt text indicates henna, turban, people smiling and text.",
+        "mediaNote": "Festive people-first portrait content.",
+        "displayLabel": "Festive portrait reel"
+      }
+    ]
+  },
+  "instagramShowcase": {
+    "heading": "FOLLOW OUR CREATIVE JOURNEY.",
+    "handle": "@kyron.productions",
+    "profileCtaUrl": "https://www.instagram.com/kyron.productions/",
+    "socialLinks": [
+      { "platform": "Instagram", "url": "https://www.instagram.com/kyron.productions/" },
+      { "platform": "Threads", "url": "https://www.threads.com/@kyron.productions" },
+      { "platform": "YouTube", "url": "https://www.youtube.com/@kyronproductions" }
+    ],
+    "items": [
+      { "type": "reel", "permalink": "https://www.instagram.com/kyron.productions/reel/DerrBkSMdYF/", "label": "Creative marketing manifesto" },
+      { "type": "reel", "permalink": "https://www.instagram.com/kyron.productions/reel/Df_89ffM04t/", "label": "Diwali celebration part 3" },
+      { "type": "post", "permalink": "https://www.instagram.com/kyron.productions/p/Dfc-lenMDLQ/", "label": "Happy Diwali 2026" },
+      { "type": "carousel", "permalink": "https://www.instagram.com/kyron.productions/p/DgHgFmtjP81/", "label": "Creative team hiring" },
+      { "type": "reel", "permalink": "https://www.instagram.com/kyron.productions/reel/Df9KbjPMCz8/", "label": "Poster-style reel" },
+      { "type": "reel", "permalink": "https://www.instagram.com/kyron.productions/reel/Df6zQU-yQE2/", "label": "Festive portrait reel" },
+      { "type": "reel", "permalink": "https://www.instagram.com/kyron.productions/reel/Df1ciYGM1gf/", "label": "Celebration reel with balloon" },
+      { "type": "reel", "permalink": "https://www.instagram.com/kyron.productions/reel/Defeew3yLGa/", "label": "Street/people reel" }
+    ],
+    "note": "Fetch thumbnails at runtime/build time. Do not hardcode signed Instagram CDN URLs because they expire."
+  },
+  "contact": {
+    "heading": "HAVE A PROJECT IN MIND?",
+    "supportingText": "Let's turn your next big idea into something extraordinary.",
+    "phone": "+91 92036 26659",
+    "phoneSource": "Official Instagram hiring caption: https://www.instagram.com/kyron.productions/p/DgHgFmtjP81/",
+    "whatsapp": {
+      "number": "+91 92036 26659",
+      "url": "https://wa.me/919203626659",
+      "status": "verify_whatsapp_enabled_before_launch"
+    },
+    "instagram": "https://www.instagram.com/kyron.productions/",
+    "threads": "https://www.threads.com/@kyron.productions",
+    "youtube": "https://www.youtube.com/@kyronproductions",
+    "email": null,
+    "emailNote": "No public email address was found. Add a verified business email before launch.",
+    "formFields": [
+      { "name": "name", "type": "text", "label": "Name", "required": true },
+      { "name": "email", "type": "email", "label": "Email", "required": true },
+      { "name": "phone", "type": "tel", "label": "Phone number", "required": false },
+      {
+        "name": "service",
+        "type": "select",
+        "label": "Service",
+        "required": true,
+        "options": [
+          "Digital Marketing",
+          "Social Media Marketing",
+          "Graphic Design & Branding",
+          "Video Production & Editing",
+          "2D & 3D Motion Graphics",
+          "Creative Advertising",
+          "Other"
+        ]
+      },
+      { "name": "message", "type": "textarea", "label": "Project description", "required": true }
+    ],
+    "submitButton": "Send Enquiry",
+    "submitBehavior": "Validate on client, show loading state, then POST to an approved endpoint or open a prefilled WhatsApp/instagram handoff if no backend exists."
+  },
+  "footer": {
+    "logoSource": "Official Instagram profile image",
+    "description": "Kyron Productions is a creative marketing agency in Bhilai building brands through strategy, design, content and cinematic storytelling.",
+    "navigationLinks": ["Home", "About", "Services", "Work", "Instagram", "Contact"],
+    "serviceLinks": ["Digital Marketing", "Social Media Marketing", "Graphic Design & Branding", "Video Production & Editing", "Creative Advertising"],
+    "socialLinks": [
+      { "platform": "Instagram", "url": "https://www.instagram.com/kyron.productions/" },
+      { "platform": "Threads", "url": "https://www.threads.com/@kyron.productions" },
+      { "platform": "YouTube", "url": "https://www.youtube.com/@kyronproductions" },
+      { "platform": "WhatsApp", "url": "https://wa.me/919203626659" }
+    ],
+    "contactText": "+91 92036 26659 · Bhilai, Chhattisgarh, India",
+    "copyright": "© 2026 KYRON PRODUCTIONS. All rights reserved.",
+    "background": "Subtle animated violet particles and thin line grid on ink violet"
+  },
+  "technology": {
+    "framework": "Next.js or React + Vite",
+    "styling": "CSS Modules / Tailwind CSS with CSS variables for the violet palette",
+    "animation": ["GSAP", "ScrollTrigger", "Framer Motion", "Lenis smooth scrolling"],
+    "threeD": ["Three.js", "React Three Fiber", "drei helpers"],
+    "media": ["Native video with poster frames", "Instagram Basic Display API / oEmbed for approved media refresh"],
+    "forms": "Serverless function or third-party form endpoint; sanitize and validate all inputs"
+  },
+  "animationSystem": {
+    "twoD": [
+      "Text reveal by line and word",
+      "Animated SVG underline and timeline lines",
+      "Image masking and clip-path reveals",
+      "Marquee text strip using KYRON violet",
+      "Scroll-triggered card entrances",
+      "Button hover micro-interactions"
+    ],
+    "threeD": [
+      "Floating brand-inspired violet objects",
+      "Mouse-responsive rotation",
+      "Depth-based parallax",
+      "Cinematic lighting with violet rim light",
+      "Scroll-linked camera transitions",
+      "Reduced-motion fallback with static poster"
+    ],
+    "performanceRules": [
+      "Lazy-load 3D scene only when its section is near viewport",
+      "Cap devicePixelRatio on mobile",
+      "Pause off-screen animations",
+      "Use prefers-reduced-motion to disable non-essential motion",
+      "Compress video and provide poster images"
+    ]
+  },
+  "responsive": {
+    "breakpoints": {
+      "mobile": "max-width: 640px",
+      "tablet": "641px - 1024px",
+      "laptop": "1025px - 1440px",
+      "desktop": "min-width: 1441px"
+    },
+    "rules": [
+      "Hero headline scales with clamp() and remains all-caps",
+      "Service cards stack on mobile and form a 3-column grid on desktop",
+      "Portfolio uses 1 column on mobile, 2 on tablet, 3 on desktop",
+      "Process timeline becomes vertical on mobile",
+      "3D scene uses lower geometry and no shadows on small screens",
+      "Touch targets stay at least 44px"
+    ]
+  },
+  "accessibility": {
+    "requirements": [
+      "Semantic landmarks and heading order",
+      "Alt text for every real media asset",
+      "Keyboard-accessible navigation, filters, cards and forms",
+      "Visible focus states in Kyron violet",
+      "Colour contrast checked for white text on #8030F0 and #120A1F",
+      "Respect prefers-reduced-motion",
+      "Captions or transcripts for video where available",
+      "Form errors announced to screen readers"
+    ]
+  },
+  "implementationNotes": [
+    "Use the official Instagram profile image as the logo until the agency supplies a high-resolution logo pack.",
+    "Confirm the motion-graphics service before publishing it as a core offering.",
+    "Confirm whether +91 92036 26659 is the preferred client contact and WhatsApp number.",
+    "Ask the agency for a verified email address and replace the null email field.",
+    "Request permission and high-resolution originals for Instagram media before using it as hero/background imagery.",
+    "Do not add testimonials, client names, statistics or results unless the agency provides them in writing.",
+    "Re-fetch Instagram media URLs at build time; never rely on the signed CDN URLs in this file."
+  ]
+}
