@@ -1,9 +1,8 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import HeroParticleCanvas from './components/HeroParticleCanvas'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -14,10 +13,12 @@ import Process from './components/Process'
 import Instagram from './components/Instagram'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import DashboardPage from './components/DashboardPage'
-import AdminReelsPage from './components/AdminReelsPage'
 import { ScrollProgress } from './components/MotionPrimitives'
 import { recordAutoVisit } from './utils/storage'
+
+const HeroParticleCanvas = lazy(() => import('./components/HeroParticleCanvas'))
+const DashboardPage = lazy(() => import('./components/DashboardPage'))
+const AdminReelsPage = lazy(() => import('./components/AdminReelsPage'))
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -107,15 +108,21 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="app">
-        <HeroParticleCanvas />
+        <Suspense fallback={null}>
+          <HeroParticleCanvas />
+        </Suspense>
         <ScrollProgress />
         <div className="noise" aria-hidden="true" />
         <Navbar currentPage={page} onNavigate={handleNavigate} />
         <main className="main-content">
           {page === 'dashboard' ? (
-            <DashboardPage onNavigate={handleNavigate} />
+            <Suspense fallback={null}>
+              <DashboardPage onNavigate={handleNavigate} />
+            </Suspense>
           ) : page === 'admin-reels' ? (
-            <AdminReelsPage onNavigate={handleNavigate} />
+            <Suspense fallback={null}>
+              <AdminReelsPage onNavigate={handleNavigate} />
+            </Suspense>
           ) : (
             <>
               <Hero />

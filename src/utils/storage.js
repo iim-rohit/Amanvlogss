@@ -7,6 +7,7 @@ const KEYS = {
   CUSTOM_REELS: 'kp_custom_reels_v1',
   HIDDEN_DEFAULT_REELS: 'kp_hidden_default_reels_v1',
   ADMIN_PASS: 'kp_admin_pass_v1',
+  ACCESS_PASS: 'kp_access_pass_v1',
 }
 
 const DEFAULT_REVIEWS = [
@@ -257,8 +258,10 @@ export function getAllInstagramItems() {
 
 const ADMIN_SESSION_KEY = 'kp_admin_session_v1'
 const DEFAULT_ADMIN_SALT = 'kp_default_salt_v1'
+const DEFAULT_ACCESS_SALT = 'kp_access_salt_v1'
 const SESSION_PEPPER = 'kp_admin_session_pepper_v1'
 const DEFAULT_ADMIN_SEED = 'admin123'
+const DEFAULT_ACCESS_SEED = 'kyron2026'
 
 function sha256Hex(input) {
   const utf8 = unescape(encodeURIComponent(String(input)))
@@ -383,33 +386,99 @@ function getStoredAdminRecord() {
   return { ...migrated, isDefault: false }
 }
 
-function computeSessionToken(recordHash) {
-  return sha256Hex(`${recordHash}:${SESSION_PEPPER}`)
+function getStoredAccessRecord() {
+  if (typeof window === 'undefined') {
+    return {
+      salt: DEFAULT_ACCESS_SALT,
+      hash: hashAdminSecret(DEFAULT_ACCESS_SEED, DEFAULT_ACCESS_SALT),
+      isDefault: true,
+    }
+  }
+  const raw = window.localStorage.getItem(KEYS.ACCESS_PASS)
+  if (!raw) {
+    return {
+      salt: DEFAULT_ACCESS_SALT,
+      hash: hashAdminSecret(DEFAULT_ACCESS_SEED, DEFAULT_ACCESS_SALT),
+      isDefault: true,
+    }
+  }
+  try {
+    const parsed = JSON.parse(raw)
+    if (parsed && typeof parsed.salt === 'string' && typeof parsed.hash === 'string') {
+      return { ...parsed, isDefault: false }
+    }
+  } catch {
+    // Fallback to default if corrupted
+  }
+  return {
+    salt: DEFAULT_ACCESS_SALT,
+    hash: hashAdminSecret(DEFAULT_ACCESS_SEED, DEFAULT_ACCESS_SALT),
+    isDefault: true,
+  }
+}
+
+function computeSessionToken(role, recordHash) {
+  return sha256Hex(`${role}:${recordHash}:${SESSION_PEPPER}`)
 }
 
 export function isDefaultAdminPassword() {
   return getStoredAdminRecord().isDefault
 }
 
-export function isAdminSessionValid() {
-  if (typeof window === 'undefined') return false
+export function isDefaultAccessPassword() {
+  return getStoredAccessRecord().isDefault
+}
+
+export function getReelsSessionRole() {
+  if (typeof window === 'undefined') return null
   const token = window.sessionStorage.getItem(ADMIN_SESSION_KEY)
-  if (!token) return false
-  const record = getStoredAdminRecord()
-  return token === computeSessionToken(record.hash)
+  if (!token) return null
+
+  const adminRecord = getStoredAdminRecord()
+  if (token === computeSessionToken('admin', adminRecord.hash)) {
+    return 'admin'
+  }
+
+  const accessRecord = getStoredAccessRecord()
+  if (token === computeSessionToken('member', accessRecord.hash)) {
+    return 'member'
+  }
+
+  return null
+}
+
+export function isAdminSessionValid() {
+  return getReelsSessionRole() === 'admin'
+}
+
+export function isReelsAccessValid() {
+  return getReelsSessionRole() !== null
+}
+
+export function authenticateReelsAccess(password) {
+  if (typeof window === 'undefined') return { ok: false, role: null }
+  const candidate = String(password || '').trim()
+  if (!candidate) return { ok: false, role: null }
+
+  const adminRecord = getStoredAdminRecord()
+  if (hashAdminSecret(candidate, adminRecord.salt) === adminRecord.hash) {
+    window.sessionStorage.removeItem('kp_admin_unlocked')
+    window.sessionStorage.setItem(ADMIN_SESSION_KEY, computeSessionToken('admin', adminRecord.hash))
+    return { ok: true, role: 'admin' }
+  }
+
+  const accessRecord = getStoredAccessRecord()
+  if (hashAdminSecret(candidate, accessRecord.salt) === accessRecord.hash) {
+    window.sessionStorage.removeItem('kp_admin_unlocked')
+    window.sessionStorage.setItem(ADMIN_SESSION_KEY, computeSessionToken('member', accessRecord.hash))
+    return { ok: true, role: 'member' }
+  }
+
+  return { ok: false, role: null }
 }
 
 export function authenticateAdmin(password) {
-  if (typeof window === 'undefined') return false
-  const candidate = String(password || '').trim()
-  if (!candidate) return false
-  const record = getStoredAdminRecord()
-  const candidateHash = hashAdminSecret(candidate, record.salt)
-  if (candidateHash !== record.hash) return false
-
-  window.sessionStorage.removeItem('kp_admin_unlocked')
-  window.sessionStorage.setItem(ADMIN_SESSION_KEY, computeSessionToken(record.hash))
-  return true
+  return authenticateReelsAccess(password).role === 'admin'
 }
 
 export function logoutAdmin() {
@@ -423,27 +492,32 @@ export function changeAdminPassword(currentPassword, newPassword) {
     return { ok: false, error: 'Unavailable in this environment.' }
   }
   if (!isAdminSessionValid()) {
-    return { ok: false, error: 'Only an authenticated admin can change the password.' }
+    return { ok: false, error: 'Only an authenticated admin can change passwords.' }
   }
 
   const current = String(currentPassword || '').trim()
   const next = String(newPassword || '').trim()
 
   if (!current) {
-    return { ok: false, error: 'Please enter your current password.' }
+    return { ok: false, error: 'Please enter your current admin password.' }
   }
 
   const record = getStoredAdminRecord()
   if (hashAdminSecret(current, record.salt) !== record.hash) {
-    return { ok: false, error: 'Current password is incorrect.' }
+    return { ok: false, error: 'Current admin password is incorrect.' }
   }
 
   if (next.length < 6) {
-    return { ok: false, error: 'New password must be at least 6 characters long.' }
+    return { ok: false, error: 'New admin password must be at least 6 characters long.' }
   }
 
   if (next === current) {
-    return { ok: false, error: 'New password must be different from the current password.' }
+    return { ok: false, error: 'New admin password must be different from the current password.' }
+  }
+
+  const accessRecord = getStoredAccessRecord()
+  if (hashAdminSecret(next, accessRecord.salt) === accessRecord.hash) {
+    return { ok: false, error: 'Admin password must be different from the shared access password.' }
   }
 
   const salt = generateSalt()
@@ -454,7 +528,47 @@ export function changeAdminPassword(currentPassword, newPassword) {
   }
 
   window.localStorage.setItem(KEYS.ADMIN_PASS, JSON.stringify(updatedRecord))
-  window.sessionStorage.setItem(ADMIN_SESSION_KEY, computeSessionToken(updatedRecord.hash))
+  window.sessionStorage.setItem(ADMIN_SESSION_KEY, computeSessionToken('admin', updatedRecord.hash))
+  window.dispatchEvent(new Event('kp-storage-updated'))
+  return { ok: true }
+}
+
+export function changeAccessPassword(currentAdminPassword, newAccessPassword) {
+  if (typeof window === 'undefined') {
+    return { ok: false, error: 'Unavailable in this environment.' }
+  }
+  if (!isAdminSessionValid()) {
+    return { ok: false, error: 'Only an authenticated admin can change the access password.' }
+  }
+
+  const adminCurrent = String(currentAdminPassword || '').trim()
+  const next = String(newAccessPassword || '').trim()
+
+  if (!adminCurrent) {
+    return { ok: false, error: 'Please verify your admin password.' }
+  }
+
+  const adminRecord = getStoredAdminRecord()
+  if (hashAdminSecret(adminCurrent, adminRecord.salt) !== adminRecord.hash) {
+    return { ok: false, error: 'Admin password is incorrect.' }
+  }
+
+  if (next.length < 4) {
+    return { ok: false, error: 'Access password must be at least 4 characters long.' }
+  }
+
+  if (hashAdminSecret(next, adminRecord.salt) === adminRecord.hash) {
+    return { ok: false, error: 'Access password must be different from the admin password.' }
+  }
+
+  const salt = generateSalt()
+  const updatedRecord = {
+    salt,
+    hash: hashAdminSecret(next, salt),
+    updatedAt: new Date().toISOString(),
+  }
+
+  window.localStorage.setItem(KEYS.ACCESS_PASS, JSON.stringify(updatedRecord))
   window.dispatchEvent(new Event('kp-storage-updated'))
   return { ok: true }
 }

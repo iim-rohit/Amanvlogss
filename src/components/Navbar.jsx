@@ -55,7 +55,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
     document.documentElement.setAttribute('data-theme', theme)
     window.localStorage.setItem('kp-theme', theme)
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#F5F0E5' : '#000000')
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#F1EFEA' : '#000000')
   }, [theme])
 
   const go = (e, href) => {

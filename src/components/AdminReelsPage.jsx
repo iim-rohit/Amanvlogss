@@ -22,10 +22,12 @@ import {
   addCustomReel,
   updateCustomReel,
   deleteCustomReel,
+  getReelsSessionRole,
   isAdminSessionValid,
-  authenticateAdmin,
+  authenticateReelsAccess,
   logoutAdmin,
   changeAdminPassword,
+  changeAccessPassword,
   isDefaultAdminPassword,
   isDirectVideoUrl,
 } from '../utils/storage'
@@ -48,13 +50,17 @@ const INITIAL_FORM = {
 }
 
 export default function AdminReelsPage({ onNavigate }) {
-  const [unlocked, setUnlocked] = useState(() => isAdminSessionValid())
+  const [sessionRole, setSessionRole] = useState(() => getReelsSessionRole())
+  const hasAccess = sessionRole === 'admin' || sessionRole === 'member'
+  const isAdmin = sessionRole === 'admin'
+
   const [usingDefaultPass, setUsingDefaultPass] = useState(() => isDefaultAdminPassword())
   const [passInput, setPassInput] = useState('')
   const [showLoginPass, setShowLoginPass] = useState(false)
   const [authError, setAuthError] = useState('')
 
   const [showPasswordModal, setShowPasswordModal] = useState(false)
+  const [passwordTarget, setPasswordTarget] = useState('access') // 'access' | 'admin'
   const [passwordForm, setPasswordForm] = useState({
     currentPassword: '',
     newPassword: '',
@@ -77,9 +83,9 @@ export default function AdminReelsPage({ onNavigate }) {
     const sync = () => {
       setCustomReels(getCustomReels())
       setUsingDefaultPass(isDefaultAdminPassword())
-      const valid = isAdminSessionValid()
-      setUnlocked(valid)
-      if (!valid) setShowPasswordModal(false)
+      const role = getReelsSessionRole()
+      setSessionRole(role)
+      if (role !== 'admin') setShowPasswordModal(false)
     }
     window.addEventListener('kp-storage-updated', sync)
     window.addEventListener('storage', sync)
@@ -97,30 +103,37 @@ export default function AdminReelsPage({ onNavigate }) {
 
   const handleLogin = (e) => {
     e.preventDefault()
-    if (authenticateAdmin(passInput)) {
-      setUnlocked(true)
+    const result = authenticateReelsAccess(passInput)
+    if (result.ok) {
+      setSessionRole(result.role)
       setUsingDefaultPass(isDefaultAdminPassword())
       setAuthError('')
       setPassInput('')
       setShowLoginPass(false)
+      showToast(
+        result.role === 'admin'
+          ? 'Signed in as Admin — full access & password controls enabled.'
+          : 'Access granted — you can manage reels.'
+      )
     } else {
-      setAuthError('Incorrect password. Access is restricted to admin only.')
+      setAuthError('Incorrect password. Please enter a valid access or admin password.')
     }
   }
 
   const handleLock = () => {
     logoutAdmin()
-    setUnlocked(false)
+    setSessionRole(null)
     setShowPasswordModal(false)
     setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' })
     setPasswordError('')
   }
 
-  const openPasswordModal = () => {
+  const openPasswordModal = (target = 'access') => {
     if (!isAdminSessionValid()) {
-      setUnlocked(false)
+      setSessionRole(getReelsSessionRole())
       return
     }
+    setPasswordTarget(target)
     setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' })
     setShowPasswordFields({ current: false, next: false, confirm: false })
     setPasswordError('')
@@ -136,7 +149,7 @@ export default function AdminReelsPage({ onNavigate }) {
   const handlePasswordChange = (e) => {
     e.preventDefault()
     if (!isAdminSessionValid()) {
-      setUnlocked(false)
+      setSessionRole(getReelsSessionRole())
       setShowPasswordModal(false)
       return
     }
@@ -145,15 +158,23 @@ export default function AdminReelsPage({ onNavigate }) {
       return
     }
 
-    const result = changeAdminPassword(passwordForm.currentPassword, passwordForm.newPassword)
+    const result =
+      passwordTarget === 'admin'
+        ? changeAdminPassword(passwordForm.currentPassword, passwordForm.newPassword)
+        : changeAccessPassword(passwordForm.currentPassword, passwordForm.newPassword)
+
     if (!result.ok) {
       setPasswordError(result.error)
       return
     }
 
-    setUsingDefaultPass(false)
+    if (passwordTarget === 'admin') {
+      setUsingDefaultPass(false)
+      showToast('Admin password updated successfully.')
+    } else {
+      showToast('Shared access password updated successfully.')
+    }
     closePasswordModal()
-    showToast('Admin password updated successfully.')
   }
 
   const toggleCategory = (cat) => {
@@ -239,13 +260,18 @@ export default function AdminReelsPage({ onNavigate }) {
             <button type="button" className="btn btn-outline" onClick={() => onNavigate('dashboard')}>
               <FiBarChart2 /> Visits &amp; Reviews
             </button>
-            {unlocked && (
+            {hasAccess && (
               <>
-                <button type="button" className="btn btn-outline" onClick={openPasswordModal}>
-                  <FiKey /> Change Password
-                </button>
+                <span className={`dash-type-badge ${isAdmin ? 'manual' : 'auto'}`}>
+                  {isAdmin ? 'Admin Mode' : 'Member Access'}
+                </span>
+                {isAdmin && (
+                  <button type="button" className="btn btn-outline" onClick={() => openPasswordModal('access')}>
+                    <FiKey /> Manage Passwords
+                  </button>
+                )}
                 <button type="button" className="btn btn-outline" onClick={handleLock}>
-                  <FiLock /> Lock Admin
+                  <FiLock /> Lock
                 </button>
               </>
             )}
@@ -273,7 +299,7 @@ export default function AdminReelsPage({ onNavigate }) {
           </div>
         )}
 
-        {!unlocked ? (
+        {!hasAccess ? (
           <motion.div
             className="admin-gate-card"
             initial={{ opacity: 0, y: 20 }}
@@ -282,16 +308,16 @@ export default function AdminReelsPage({ onNavigate }) {
             <div className="admin-gate-icon">
               <FiLock />
             </div>
-            <h2>Admin Access Required</h2>
-            <p>Enter the admin password to manage reels and admin security settings.</p>
+            <h2>Admin Reels Access</h2>
+            <p>Enter the access password to manage reels, or sign in with the admin password to change passwords.</p>
             <form className="admin-gate-form" onSubmit={handleLogin}>
               <div className="field">
-                <label htmlFor="admin-pass">Admin Password</label>
+                <label htmlFor="admin-pass">Password</label>
                 <div className="admin-pass-input-wrap">
                   <input
                     id="admin-pass"
                     type={showLoginPass ? 'text' : 'password'}
-                    placeholder="Enter admin password"
+                    placeholder="Enter access or admin password"
                     value={passInput}
                     onChange={(e) => setPassInput(e.target.value)}
                     autoComplete="current-password"
@@ -310,24 +336,24 @@ export default function AdminReelsPage({ onNavigate }) {
               </div>
               {authError && <p className="form-status error">{authError}</p>}
               <button type="submit" className="btn btn-primary dash-submit-btn">
-                <FiUnlock /> Unlock Admin Panel
+                <FiUnlock /> Unlock Admin Reels
               </button>
               <p className="admin-gate-hint">
                 <FiShield style={{ verticalAlign: '-2px', marginRight: 5 }} />
-                Protected area — admin authentication required.
+                Anyone with the access password can manage reels. Only Admin can change passwords.
               </p>
             </form>
           </motion.div>
         ) : (
           <>
-            {usingDefaultPass && (
+            {isAdmin && usingDefaultPass && (
               <div className="admin-security-banner" role="status">
                 <div className="admin-security-banner-text">
                   <FiShield />
-                  <span>You are using the default admin password. Change it now to keep admin access private.</span>
+                  <span>You are using the default admin password. Change it now to keep password controls private.</span>
                 </div>
-                <button type="button" className="btn btn-outline" onClick={openPasswordModal}>
-                  <FiKey /> Change Password
+                <button type="button" className="btn btn-outline" onClick={() => openPasswordModal('admin')}>
+                  <FiKey /> Change Admin Password
                 </button>
               </div>
             )}
@@ -624,14 +650,14 @@ export default function AdminReelsPage({ onNavigate }) {
         )}
       </div>
 
-      {/* Admin-Only Change Password Modal */}
+      {/* Admin-Only Manage Passwords Modal */}
       <AnimatePresence>
-        {unlocked && showPasswordModal && (
+        {isAdmin && showPasswordModal && (
           <motion.div
             className="project-modal-backdrop"
             role="dialog"
             aria-modal="true"
-            aria-label="Change Admin Password"
+            aria-label="Manage Passwords"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -648,7 +674,7 @@ export default function AdminReelsPage({ onNavigate }) {
                 type="button"
                 className="project-modal-close"
                 onClick={closePasswordModal}
-                aria-label="Close change password dialog"
+                aria-label="Close password settings dialog"
               >
                 ✕
               </button>
@@ -656,19 +682,42 @@ export default function AdminReelsPage({ onNavigate }) {
               <div className="admin-gate-icon">
                 <FiKey />
               </div>
-              <h2>Change Admin Password</h2>
+              <h2>Manage Passwords</h2>
               <p>
-                Only an authenticated admin can update this password. Verify your current password to set a new one.
+                Admin-only security controls. Update the shared Access Password for all users or change your private Admin Password.
               </p>
+
+              <div className="dash-mini-filters" style={{ justifyContent: 'center', marginBottom: 20 }}>
+                <button
+                  type="button"
+                  className={`dash-chip ${passwordTarget === 'access' ? 'active' : ''}`}
+                  onClick={() => {
+                    setPasswordTarget('access')
+                    setPasswordError('')
+                  }}
+                >
+                  Access Password (All Users)
+                </button>
+                <button
+                  type="button"
+                  className={`dash-chip ${passwordTarget === 'admin' ? 'active' : ''}`}
+                  onClick={() => {
+                    setPasswordTarget('admin')
+                    setPasswordError('')
+                  }}
+                >
+                  Admin Password (Admin Only)
+                </button>
+              </div>
 
               <form className="admin-gate-form" onSubmit={handlePasswordChange}>
                 <div className="field">
-                  <label htmlFor="current-admin-pass">Current Password *</label>
+                  <label htmlFor="current-admin-pass">Current Admin Password *</label>
                   <div className="admin-pass-input-wrap">
                     <input
                       id="current-admin-pass"
                       type={showPasswordFields.current ? 'text' : 'password'}
-                      placeholder="Enter current admin password"
+                      placeholder="Verify your admin password"
                       value={passwordForm.currentPassword}
                       onChange={(e) =>
                         setPasswordForm((f) => ({ ...f, currentPassword: e.target.value }))
@@ -691,18 +740,26 @@ export default function AdminReelsPage({ onNavigate }) {
                 </div>
 
                 <div className="field">
-                  <label htmlFor="new-admin-pass">New Password * (min 6 characters)</label>
+                  <label htmlFor="new-admin-pass">
+                    {passwordTarget === 'admin'
+                      ? 'New Admin Password * (min 6 characters)'
+                      : 'New Access Password * (min 4 characters)'}
+                  </label>
                   <div className="admin-pass-input-wrap">
                     <input
                       id="new-admin-pass"
                       type={showPasswordFields.next ? 'text' : 'password'}
-                      placeholder="Enter new password"
+                      placeholder={
+                        passwordTarget === 'admin'
+                          ? 'Enter new admin password'
+                          : 'Enter new shared access password'
+                      }
                       value={passwordForm.newPassword}
                       onChange={(e) =>
                         setPasswordForm((f) => ({ ...f, newPassword: e.target.value }))
                       }
                       autoComplete="new-password"
-                      minLength={6}
+                      minLength={passwordTarget === 'admin' ? 6 : 4}
                       required
                     />
                     <button
@@ -730,7 +787,7 @@ export default function AdminReelsPage({ onNavigate }) {
                         setPasswordForm((f) => ({ ...f, confirmPassword: e.target.value }))
                       }
                       autoComplete="new-password"
-                      minLength={6}
+                      minLength={passwordTarget === 'admin' ? 6 : 4}
                       required
                     />
                     <button
@@ -753,7 +810,7 @@ export default function AdminReelsPage({ onNavigate }) {
                     Cancel
                   </button>
                   <button type="submit" className="btn btn-primary">
-                    <FiCheck /> Update Password
+                    <FiCheck /> {passwordTarget === 'admin' ? 'Update Admin Password' : 'Update Access Password'}
                   </button>
                 </div>
               </form>
