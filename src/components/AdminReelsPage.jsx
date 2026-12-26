@@ -13,6 +13,8 @@ import {
   FiUpload,
   FiCheck,
   FiBarChart2,
+  FiKey,
+  FiShield,
 } from 'react-icons/fi'
 import { PORTFOLIO, PORTFOLIO_CATEGORIES } from '../data'
 import {
@@ -20,7 +22,11 @@ import {
   addCustomReel,
   updateCustomReel,
   deleteCustomReel,
-  getAdminPasscode,
+  isAdminSessionValid,
+  authenticateAdmin,
+  logoutAdmin,
+  changeAdminPassword,
+  isDefaultAdminPassword,
   isDirectVideoUrl,
 } from '../utils/storage'
 import { Magnetic } from './MotionPrimitives'
@@ -42,12 +48,24 @@ const INITIAL_FORM = {
 }
 
 export default function AdminReelsPage({ onNavigate }) {
-  const [unlocked, setUnlocked] = useState(() => {
-    if (typeof window === 'undefined') return false
-    return window.sessionStorage.getItem('kp_admin_unlocked') === '1'
-  })
+  const [unlocked, setUnlocked] = useState(() => isAdminSessionValid())
+  const [usingDefaultPass, setUsingDefaultPass] = useState(() => isDefaultAdminPassword())
   const [passInput, setPassInput] = useState('')
+  const [showLoginPass, setShowLoginPass] = useState(false)
   const [authError, setAuthError] = useState('')
+
+  const [showPasswordModal, setShowPasswordModal] = useState(false)
+  const [passwordForm, setPasswordForm] = useState({
+    currentPassword: '',
+    newPassword: '',
+    confirmPassword: '',
+  })
+  const [showPasswordFields, setShowPasswordFields] = useState({
+    current: false,
+    next: false,
+    confirm: false,
+  })
+  const [passwordError, setPasswordError] = useState('')
 
   const [customReels, setCustomReels] = useState(() => getCustomReels())
   const [form, setForm] = useState(INITIAL_FORM)
@@ -56,7 +74,13 @@ export default function AdminReelsPage({ onNavigate }) {
   const [uploadingThumb, setUploadingThumb] = useState(false)
 
   useEffect(() => {
-    const sync = () => setCustomReels(getCustomReels())
+    const sync = () => {
+      setCustomReels(getCustomReels())
+      setUsingDefaultPass(isDefaultAdminPassword())
+      const valid = isAdminSessionValid()
+      setUnlocked(valid)
+      if (!valid) setShowPasswordModal(false)
+    }
     window.addEventListener('kp-storage-updated', sync)
     window.addEventListener('storage', sync)
     return () => {
@@ -73,19 +97,63 @@ export default function AdminReelsPage({ onNavigate }) {
 
   const handleLogin = (e) => {
     e.preventDefault()
-    if (passInput.trim() === getAdminPasscode()) {
-      window.sessionStorage.setItem('kp_admin_unlocked', '1')
+    if (authenticateAdmin(passInput)) {
       setUnlocked(true)
+      setUsingDefaultPass(isDefaultAdminPassword())
       setAuthError('')
       setPassInput('')
+      setShowLoginPass(false)
     } else {
-      setAuthError('Incorrect passcode. Default passcode is admin123.')
+      setAuthError('Incorrect password. Access is restricted to admin only.')
     }
   }
 
   const handleLock = () => {
-    window.sessionStorage.removeItem('kp_admin_unlocked')
+    logoutAdmin()
     setUnlocked(false)
+    setShowPasswordModal(false)
+    setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' })
+    setPasswordError('')
+  }
+
+  const openPasswordModal = () => {
+    if (!isAdminSessionValid()) {
+      setUnlocked(false)
+      return
+    }
+    setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' })
+    setShowPasswordFields({ current: false, next: false, confirm: false })
+    setPasswordError('')
+    setShowPasswordModal(true)
+  }
+
+  const closePasswordModal = () => {
+    setShowPasswordModal(false)
+    setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' })
+    setPasswordError('')
+  }
+
+  const handlePasswordChange = (e) => {
+    e.preventDefault()
+    if (!isAdminSessionValid()) {
+      setUnlocked(false)
+      setShowPasswordModal(false)
+      return
+    }
+    if (passwordForm.newPassword.trim() !== passwordForm.confirmPassword.trim()) {
+      setPasswordError('New password and confirm password do not match.')
+      return
+    }
+
+    const result = changeAdminPassword(passwordForm.currentPassword, passwordForm.newPassword)
+    if (!result.ok) {
+      setPasswordError(result.error)
+      return
+    }
+
+    setUsingDefaultPass(false)
+    closePasswordModal()
+    showToast('Admin password updated successfully.')
   }
 
   const toggleCategory = (cat) => {
@@ -172,9 +240,14 @@ export default function AdminReelsPage({ onNavigate }) {
               <FiBarChart2 /> Visits &amp; Reviews
             </button>
             {unlocked && (
-              <button type="button" className="btn btn-outline" onClick={handleLock}>
-                <FiLock /> Lock Admin
-              </button>
+              <>
+                <button type="button" className="btn btn-outline" onClick={openPasswordModal}>
+                  <FiKey /> Change Password
+                </button>
+                <button type="button" className="btn btn-outline" onClick={handleLock}>
+                  <FiLock /> Lock Admin
+                </button>
+              </>
             )}
           </div>
         </div>
@@ -210,29 +283,55 @@ export default function AdminReelsPage({ onNavigate }) {
               <FiLock />
             </div>
             <h2>Admin Access Required</h2>
-            <p>Enter the admin passcode to add, edit, or delete reels on the website.</p>
+            <p>Enter the admin password to manage reels and admin security settings.</p>
             <form className="admin-gate-form" onSubmit={handleLogin}>
               <div className="field">
-                <label htmlFor="admin-pass">Passcode</label>
-                <input
-                  id="admin-pass"
-                  type="password"
-                  placeholder="Enter passcode (default: admin123)"
-                  value={passInput}
-                  onChange={(e) => setPassInput(e.target.value)}
-                  autoFocus
-                  required
-                />
+                <label htmlFor="admin-pass">Admin Password</label>
+                <div className="admin-pass-input-wrap">
+                  <input
+                    id="admin-pass"
+                    type={showLoginPass ? 'text' : 'password'}
+                    placeholder="Enter admin password"
+                    value={passInput}
+                    onChange={(e) => setPassInput(e.target.value)}
+                    autoComplete="current-password"
+                    autoFocus
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="admin-pass-toggle"
+                    onClick={() => setShowLoginPass((prev) => !prev)}
+                    aria-label={showLoginPass ? 'Hide password' : 'Show password'}
+                  >
+                    {showLoginPass ? <FiEyeOff /> : <FiEye />}
+                  </button>
+                </div>
               </div>
               {authError && <p className="form-status error">{authError}</p>}
               <button type="submit" className="btn btn-primary dash-submit-btn">
-                <FiUnlock /> Unlock Admin Reels
+                <FiUnlock /> Unlock Admin Panel
               </button>
-              <p className="admin-gate-hint">Default passcode: <code>admin123</code></p>
+              <p className="admin-gate-hint">
+                <FiShield style={{ verticalAlign: '-2px', marginRight: 5 }} />
+                Protected area — admin authentication required.
+              </p>
             </form>
           </motion.div>
         ) : (
           <>
+            {usingDefaultPass && (
+              <div className="admin-security-banner" role="status">
+                <div className="admin-security-banner-text">
+                  <FiShield />
+                  <span>You are using the default admin password. Change it now to keep admin access private.</span>
+                </div>
+                <button type="button" className="btn btn-outline" onClick={openPasswordModal}>
+                  <FiKey /> Change Password
+                </button>
+              </div>
+            )}
+
             {/* Admin Summary Stats */}
             <div className="dash-stats-grid admin-stats-grid">
               <div className="dash-stat-card">
@@ -524,6 +623,144 @@ export default function AdminReelsPage({ onNavigate }) {
           </>
         )}
       </div>
+
+      {/* Admin-Only Change Password Modal */}
+      <AnimatePresence>
+        {unlocked && showPasswordModal && (
+          <motion.div
+            className="project-modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Change Admin Password"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={closePasswordModal}
+          >
+            <motion.div
+              className="admin-password-modal"
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.96 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="project-modal-close"
+                onClick={closePasswordModal}
+                aria-label="Close change password dialog"
+              >
+                ✕
+              </button>
+
+              <div className="admin-gate-icon">
+                <FiKey />
+              </div>
+              <h2>Change Admin Password</h2>
+              <p>
+                Only an authenticated admin can update this password. Verify your current password to set a new one.
+              </p>
+
+              <form className="admin-gate-form" onSubmit={handlePasswordChange}>
+                <div className="field">
+                  <label htmlFor="current-admin-pass">Current Password *</label>
+                  <div className="admin-pass-input-wrap">
+                    <input
+                      id="current-admin-pass"
+                      type={showPasswordFields.current ? 'text' : 'password'}
+                      placeholder="Enter current admin password"
+                      value={passwordForm.currentPassword}
+                      onChange={(e) =>
+                        setPasswordForm((f) => ({ ...f, currentPassword: e.target.value }))
+                      }
+                      autoComplete="current-password"
+                      autoFocus
+                      required
+                    />
+                    <button
+                      type="button"
+                      className="admin-pass-toggle"
+                      onClick={() =>
+                        setShowPasswordFields((s) => ({ ...s, current: !s.current }))
+                      }
+                      aria-label={showPasswordFields.current ? 'Hide current password' : 'Show current password'}
+                    >
+                      {showPasswordFields.current ? <FiEyeOff /> : <FiEye />}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="field">
+                  <label htmlFor="new-admin-pass">New Password * (min 6 characters)</label>
+                  <div className="admin-pass-input-wrap">
+                    <input
+                      id="new-admin-pass"
+                      type={showPasswordFields.next ? 'text' : 'password'}
+                      placeholder="Enter new password"
+                      value={passwordForm.newPassword}
+                      onChange={(e) =>
+                        setPasswordForm((f) => ({ ...f, newPassword: e.target.value }))
+                      }
+                      autoComplete="new-password"
+                      minLength={6}
+                      required
+                    />
+                    <button
+                      type="button"
+                      className="admin-pass-toggle"
+                      onClick={() =>
+                        setShowPasswordFields((s) => ({ ...s, next: !s.next }))
+                      }
+                      aria-label={showPasswordFields.next ? 'Hide new password' : 'Show new password'}
+                    >
+                      {showPasswordFields.next ? <FiEyeOff /> : <FiEye />}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="field">
+                  <label htmlFor="confirm-admin-pass">Confirm New Password *</label>
+                  <div className="admin-pass-input-wrap">
+                    <input
+                      id="confirm-admin-pass"
+                      type={showPasswordFields.confirm ? 'text' : 'password'}
+                      placeholder="Re-enter new password"
+                      value={passwordForm.confirmPassword}
+                      onChange={(e) =>
+                        setPasswordForm((f) => ({ ...f, confirmPassword: e.target.value }))
+                      }
+                      autoComplete="new-password"
+                      minLength={6}
+                      required
+                    />
+                    <button
+                      type="button"
+                      className="admin-pass-toggle"
+                      onClick={() =>
+                        setShowPasswordFields((s) => ({ ...s, confirm: !s.confirm }))
+                      }
+                      aria-label={showPasswordFields.confirm ? 'Hide confirm password' : 'Show confirm password'}
+                    >
+                      {showPasswordFields.confirm ? <FiEyeOff /> : <FiEye />}
+                    </button>
+                  </div>
+                </div>
+
+                {passwordError && <p className="form-status error">{passwordError}</p>}
+
+                <div className="admin-modal-actions">
+                  <button type="button" className="btn btn-outline" onClick={closePasswordModal}>
+                    Cancel
+                  </button>
+                  <button type="submit" className="btn btn-primary">
+                    <FiCheck /> Update Password
+                  </button>
+                </div>
+              </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Reel Preview Modal */}
       <AnimatePresence>

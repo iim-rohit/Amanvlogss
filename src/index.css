@@ -2840,6 +2840,95 @@ html[data-theme="light"] .noise {
   color: var(--accent);
 }
 
+.admin-pass-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.admin-pass-input-wrap input {
+  padding-right: 44px;
+}
+
+.admin-pass-toggle {
+  position: absolute;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.admin-pass-toggle:hover {
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.admin-security-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  background: var(--accent-dim);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-md);
+}
+
+.admin-security-banner-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-strong);
+}
+
+.admin-security-banner-text svg {
+  color: var(--accent);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.admin-password-modal {
+  position: relative;
+  width: min(460px, 100%);
+  padding: 36px 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.admin-password-modal h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text-strong);
+  margin-bottom: 8px;
+}
+
+.admin-password-modal > p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.admin-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
 .thumb-input-row {
   display: flex;
   gap: 8px;
