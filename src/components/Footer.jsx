@@ -2,14 +2,23 @@ import { useState } from 'react'
 import { FaInstagram, FaWhatsapp, FaYoutube } from 'react-icons/fa'
 import { BRAND, NAV, SERVICES } from '../data'
 
-export default function Footer() {
+export default function Footer({ onNavigate }) {
   const [logoOk, setLogoOk] = useState(true)
 
   const go = (e, href) => {
     if (!href.startsWith('#')) return
     e.preventDefault()
+    if (onNavigate) {
+      onNavigate('home', href)
+      return
+    }
     const el = document.querySelector(href)
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  const goPage = (e, page) => {
+    e.preventDefault()
+    if (onNavigate) onNavigate(page)
   }
 
   return (
@@ -34,6 +43,8 @@ export default function Footer() {
               {NAV.map((item) => (
                 <li key={item.href}><a href={item.href} onClick={(e) => go(e, item.href)}>{item.label}</a></li>
               ))}
+              <li><a href="#/dashboard" onClick={(e) => goPage(e, 'dashboard')}>Reviews &amp; Visits Dashboard</a></li>
+              <li><a href="#/admin-reels" onClick={(e) => goPage(e, 'admin-reels')}>Admin Reels Manager</a></li>
             </ul>
           </div>
 
@@ -53,7 +64,7 @@ export default function Footer() {
               <li><a href={BRAND.threads} target="_blank" rel="noreferrer noopener">Threads</a></li>
               <li><a href={BRAND.youtube} target="_blank" rel="noreferrer noopener">YouTube</a></li>
               <li><a href={BRAND.whatsapp} target="_blank" rel="noreferrer noopener">WhatsApp</a></li>
-              <li style={{ marginTop: 10, color: '#d6cbe4' }}>{BRAND.phone}</li>
+              <li className="footer-phone">{BRAND.phone}</li>
               <li>{BRAND.location}</li>
             </ul>
           </div>

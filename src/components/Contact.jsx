@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { FaInstagram, FaWhatsapp, FaYoutube } from 'react-icons/fa'
 import { FiPhone, FiMapPin, FiMail } from 'react-icons/fi'
 import { BRAND, SERVICES } from '../data'
+import { Magnetic } from './MotionPrimitives'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', service: '', message: '' })
@@ -29,7 +30,7 @@ export default function Contact() {
 
     const url = `https://wa.me/${BRAND.phoneTel.replace('+', '')}?text=${encodeURIComponent(text)}`
     window.open(url, '_blank', 'noopener,noreferrer')
-    setStatus({ type: 'ok', msg: 'WhatsApp opened with your enquiry. We\'ll get back to you soon.' })
+    setStatus({ type: 'ok', msg: "WhatsApp opened with your enquiry. We'll get back to you soon." })
     setForm({ name: '', email: '', phone: '', service: '', message: '' })
   }
 
@@ -73,9 +74,15 @@ export default function Contact() {
           </div>
 
           <div className="contact-socials">
-            <a className="social-btn" href={BRAND.instagram} target="_blank" rel="noreferrer noopener" aria-label="Instagram"><FaInstagram /></a>
-            <a className="social-btn" href={BRAND.whatsapp} target="_blank" rel="noreferrer noopener" aria-label="WhatsApp"><FaWhatsapp /></a>
-            <a className="social-btn" href={BRAND.youtube} target="_blank" rel="noreferrer noopener" aria-label="YouTube"><FaYoutube /></a>
+            <Magnetic>
+              <a className="social-btn" href={BRAND.instagram} target="_blank" rel="noreferrer noopener" aria-label="Instagram"><FaInstagram /></a>
+            </Magnetic>
+            <Magnetic>
+              <a className="social-btn" href={BRAND.whatsapp} target="_blank" rel="noreferrer noopener" aria-label="WhatsApp"><FaWhatsapp /></a>
+            </Magnetic>
+            <Magnetic>
+              <a className="social-btn" href={BRAND.youtube} target="_blank" rel="noreferrer noopener" aria-label="YouTube"><FaYoutube /></a>
+            </Magnetic>
           </div>
         </motion.div>
 
@@ -116,7 +123,9 @@ export default function Contact() {
               <textarea id="message" name="message" placeholder="Tell us about your project..." value={form.message} onChange={onChange} required />
             </div>
             <div className="form-footer">
-              <button type="submit" className="btn btn-primary">Send Enquiry <span className="btn-arrow">→</span></button>
+              <Magnetic>
+                <button type="submit" className="btn btn-primary">Send Enquiry <span className="btn-arrow">→</span></button>
+              </Magnetic>
               <p className="form-note">This will open WhatsApp with your message pre-filled.</p>
             </div>
             {status.msg && <p className={`form-status ${status.type === 'error' ? 'error' : ''}`}>{status.msg}</p>}

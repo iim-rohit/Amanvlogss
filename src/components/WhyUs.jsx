@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { WHY_US } from '../data'
+import { TiltCard } from './MotionPrimitives'
 
 export default function WhyUs() {
   return (
@@ -14,9 +15,10 @@ export default function WhyUs() {
 
         <div className="why-grid">
           {WHY_US.map((item, i) => (
-            <motion.div
+            <TiltCard
               className="why-card"
               key={item.title}
+              maxTilt={4}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -26,7 +28,7 @@ export default function WhyUs() {
               <div className="why-num">{item.num}</div>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
-            </motion.div>
+            </TiltCard>
           ))}
         </div>
       </div>

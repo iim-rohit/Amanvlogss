@@ -1,8 +1,23 @@
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { FaInstagram } from 'react-icons/fa'
-import { INSTAGRAM_ITEMS, BRAND } from '../data'
+import { BRAND } from '../data'
+import { getAllInstagramItems } from '../utils/storage'
+import { Magnetic } from './MotionPrimitives'
 
 export default function Instagram() {
+  const [items, setItems] = useState(() => getAllInstagramItems())
+
+  useEffect(() => {
+    const sync = () => setItems(getAllInstagramItems())
+    window.addEventListener('kp-storage-updated', sync)
+    window.addEventListener('storage', sync)
+    return () => {
+      window.removeEventListener('kp-storage-updated', sync)
+      window.removeEventListener('storage', sync)
+    }
+  }, [])
+
   return (
     <section className="instagram" id="instagram">
       <div className="container">
@@ -16,24 +31,26 @@ export default function Instagram() {
               <FaInstagram /> {BRAND.instagramHandle}
             </a>
           </div>
-          <motion.a
-            className="btn btn-outline"
-            href={BRAND.instagram}
-            target="_blank"
-            rel="noreferrer noopener"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-          >
-            View Profile <span className="btn-arrow">↗</span>
-          </motion.a>
+          <Magnetic>
+            <motion.a
+              className="btn btn-outline"
+              href={BRAND.instagram}
+              target="_blank"
+              rel="noreferrer noopener"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+            >
+              View Profile <span className="btn-arrow">↗</span>
+            </motion.a>
+          </Magnetic>
         </div>
 
         <div className="instagram-grid">
-          {INSTAGRAM_ITEMS.map((item, i) => (
+          {items.map((item, i) => (
             <motion.a
-              key={item.permalink}
+              key={item.id || `${item.permalink}-${i}`}
               className="insta-card"
               href={item.permalink}
               target="_blank"

@@ -1,9 +1,14 @@
 import { motion } from 'framer-motion'
 import { ABOUT } from '../data'
+import { TiltCard } from './MotionPrimitives'
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  show: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: i * 0.12 } }),
+  hidden: { opacity: 0, y: 36 },
+  show: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: i * 0.1 },
+  }),
 }
 
 export default function About() {
@@ -17,15 +22,21 @@ export default function About() {
           viewport={{ once: true, amount: 0.25 }}
         >
           <div className="about-frame" aria-hidden="true" />
-          <motion.div className="about-img-wrap" variants={fadeUp}>
-            <img
-              src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=900&q=80"
-              alt="Creative marketing agency team at work"
-              loading="lazy"
-            />
-            <div className="about-img-overlay" aria-hidden="true" />
+          <motion.div
+            initial={{ opacity: 0, clipPath: 'inset(12% 0% 0% 0%)' }}
+            whileInView={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <TiltCard className="about-img-wrap" maxTilt={4}>
+              <img
+                src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=900&q=80"
+                alt="Creative marketing agency team at work"
+                loading="lazy"
+              />
+              <div className="about-img-overlay" aria-hidden="true" />
+            </TiltCard>
           </motion.div>
-
         </motion.div>
 
         <motion.div
@@ -34,7 +45,9 @@ export default function About() {
           whileInView="show"
           viewport={{ once: true, amount: 0.25 }}
         >
-          <motion.div className="section-label" variants={fadeUp} custom={0}>Who we are</motion.div>
+          <motion.div className="section-label" variants={fadeUp} custom={0}>
+            Who we are
+          </motion.div>
           <motion.h2 className="section-heading" variants={fadeUp} custom={1}>
             WE ARE <span className="accent">KYRON.</span>
           </motion.h2>
@@ -55,7 +68,7 @@ export default function About() {
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 7h4l2-2h4l2 2h4v12H4z"/><circle cx="12" cy="13" r="3"/></svg>
               </div>
               <h4>Visual Craft</h4>
-              <p>Cinematic & bold.</p>
+              <p>Cinematic &amp; bold.</p>
             </div>
             <div className="about-pillar">
               <div className="about-pillar-icon" aria-hidden="true">
@@ -67,7 +80,7 @@ export default function About() {
           </motion.div>
 
           <motion.p className="about-note" variants={fadeUp} custom={4}>
-            <strong>"{ABOUT.note}"</strong>
+            <strong>&ldquo;{ABOUT.note}&rdquo;</strong>
           </motion.p>
 
           <motion.div className="about-brandline" variants={fadeUp} custom={5}>

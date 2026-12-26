@@ -1,6 +1,7 @@
 import { useRef, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { SERVICES } from '../data'
+import { TiltCard, Magnetic } from './MotionPrimitives'
 
 const icons = {
   growth: (
@@ -37,8 +38,10 @@ const icons = {
 
 function ServiceCard({ service, index }) {
   return (
-    <motion.article
+    <TiltCard
+      as="article"
       className="service-card"
+      maxTilt={4.5}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
@@ -54,7 +57,7 @@ function ServiceCard({ service, index }) {
           <span className="service-tag" key={item}>{item}</span>
         ))}
       </div>
-    </motion.article>
+    </TiltCard>
   )
 }
 
@@ -68,7 +71,6 @@ export default function Services() {
     if (!el) return
     const amount = Math.min(el.clientWidth * 0.8, 420)
     el.scrollBy({ left: dir * amount, behavior: 'smooth' })
-    // pause briefly after manual control
     pausedRef.current = true
     window.clearTimeout(pauseTimerRef.current)
     pauseTimerRef.current = window.setTimeout(() => { pausedRef.current = false }, 1600)
@@ -83,7 +85,7 @@ export default function Services() {
 
     let raf = 0
     let last = 0
-    const speed = 0.06 // px per ms (slow)
+    const speed = 0.06
 
     const tick = (t) => {
       if (!last) last = t
@@ -92,7 +94,6 @@ export default function Services() {
 
       if (!pausedRef.current && !document.hidden) {
         el.scrollLeft += speed * dt
-        // loop seamlessly (track contains duplicated items)
         const half = el.scrollWidth / 2
         if (half > 0 && el.scrollLeft >= half) {
           el.scrollLeft -= half
@@ -119,9 +120,6 @@ export default function Services() {
     pauseTimerRef.current = window.setTimeout(() => { pausedRef.current = false }, 1200)
   }
 
-  // duplicate for seamless auto-scroll loop
-  const loopItems = [...SERVICES, ...SERVICES]
-
   return (
     <section className="services" id="services">
       <div className="container">
@@ -137,8 +135,12 @@ export default function Services() {
               Creative strategy, powerful content and digital growth - built around the brand.
             </motion.p>
             <div className="services-arrows">
-              <button className="arrow-btn" onClick={() => scrollBy(-1)} aria-label="Scroll services left">&#8592;</button>
-              <button className="arrow-btn" onClick={() => scrollBy(1)} aria-label="Scroll services right">&#8594;</button>
+              <Magnetic>
+                <button className="arrow-btn" onClick={() => scrollBy(-1)} aria-label="Scroll services left">&#8592;</button>
+              </Magnetic>
+              <Magnetic>
+                <button className="arrow-btn" onClick={() => scrollBy(1)} aria-label="Scroll services right">&#8594;</button>
+              </Magnetic>
             </div>
           </div>
         </div>
